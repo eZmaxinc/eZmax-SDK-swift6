@@ -18,13 +18,15 @@ public struct GlaccountAutocompleteElementResponse: Sendable, Codable, Hashable 
     public var iGlaccountCode: Int
     /** The Description for the Glaccount in the language of the requester */
     public var sGlaccountDescriptionX: String
+    public var eGlaccountContainertype: FieldEGlaccountContainertype
     /** Whether the Glaccount is active or not */
     public var bGlaccountIsactive: Bool
 
-    public init(pkiGlaccountID: Int, iGlaccountCode: Int, sGlaccountDescriptionX: String, bGlaccountIsactive: Bool) {
+    public init(pkiGlaccountID: Int, iGlaccountCode: Int, sGlaccountDescriptionX: String, eGlaccountContainertype: FieldEGlaccountContainertype, bGlaccountIsactive: Bool) {
         self.pkiGlaccountID = pkiGlaccountID
         self.iGlaccountCode = iGlaccountCode
         self.sGlaccountDescriptionX = sGlaccountDescriptionX
+        self.eGlaccountContainertype = eGlaccountContainertype
         self.bGlaccountIsactive = bGlaccountIsactive
     }
 
@@ -32,6 +34,7 @@ public struct GlaccountAutocompleteElementResponse: Sendable, Codable, Hashable 
         case pkiGlaccountID
         case iGlaccountCode
         case sGlaccountDescriptionX
+        case eGlaccountContainertype
         case bGlaccountIsactive
     }
 
@@ -42,6 +45,7 @@ public struct GlaccountAutocompleteElementResponse: Sendable, Codable, Hashable 
         try container.encode(pkiGlaccountID, forKey: .pkiGlaccountID)
         try container.encode(iGlaccountCode, forKey: .iGlaccountCode)
         try container.encode(sGlaccountDescriptionX, forKey: .sGlaccountDescriptionX)
+        try container.encode(eGlaccountContainertype, forKey: .eGlaccountContainertype)
         try container.encode(bGlaccountIsactive, forKey: .bGlaccountIsactive)
     }
 }

@@ -1857,6 +1857,7 @@ Ezmaxapi/Models/FieldEEzsigntemplatesignatureType.swift
 Ezmaxapi/Models/FieldEEzsigntemplatesignaturepaymentdetailTaxable.swift
 Ezmaxapi/Models/FieldEEzsigntemplatesignerMapping.swift
 Ezmaxapi/Models/FieldEEzsigntemplatesignerRole.swift
+Ezmaxapi/Models/FieldEGlaccountContainertype.swift
 Ezmaxapi/Models/FieldEInscriptionRemunerationinscriptorsellertype.swift
 Ezmaxapi/Models/FieldEInscriptionRemunerationreferencetype.swift
 Ezmaxapi/Models/FieldEInscriptionRemunerationtotaltype.swift
@@ -4333,6 +4334,7 @@ docs/FieldEEzsigntemplatesignatureType.md
 docs/FieldEEzsigntemplatesignaturepaymentdetailTaxable.md
 docs/FieldEEzsigntemplatesignerMapping.md
 docs/FieldEEzsigntemplatesignerRole.md
+docs/FieldEGlaccountContainertype.md
 docs/FieldEInscriptionRemunerationinscriptorsellertype.md
 docs/FieldEInscriptionRemunerationreferencetype.md
 docs/FieldEInscriptionRemunerationtotaltype.md
