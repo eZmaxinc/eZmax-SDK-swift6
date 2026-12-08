@@ -19,14 +19,20 @@ public struct EzsignbulksendsignermappingResponseV3: Sendable, Codable, Hashable
     public var fkiEzsignbulksendID: Int
     /** The unique ID of the User */
     public var fkiUserID: Int?
+    /** The last name of the user */
+    public var sUserLastname: String?
+    /** The first name of the user */
+    public var sUserFirstname: String?
     public var eEzsignbulksendsignermappingRole: FieldEEzsignbulksendsignermappingRole?
     /** The description of the Ezsignbulksendsignermapping */
     public var sEzsignbulksendsignermappingDescription: String
 
-    public init(pkiEzsignbulksendsignermappingID: Int, fkiEzsignbulksendID: Int, fkiUserID: Int? = nil, eEzsignbulksendsignermappingRole: FieldEEzsignbulksendsignermappingRole? = nil, sEzsignbulksendsignermappingDescription: String) {
+    public init(pkiEzsignbulksendsignermappingID: Int, fkiEzsignbulksendID: Int, fkiUserID: Int? = nil, sUserLastname: String? = nil, sUserFirstname: String? = nil, eEzsignbulksendsignermappingRole: FieldEEzsignbulksendsignermappingRole? = nil, sEzsignbulksendsignermappingDescription: String) {
         self.pkiEzsignbulksendsignermappingID = pkiEzsignbulksendsignermappingID
         self.fkiEzsignbulksendID = fkiEzsignbulksendID
         self.fkiUserID = fkiUserID
+        self.sUserLastname = sUserLastname
+        self.sUserFirstname = sUserFirstname
         self.eEzsignbulksendsignermappingRole = eEzsignbulksendsignermappingRole
         self.sEzsignbulksendsignermappingDescription = sEzsignbulksendsignermappingDescription
     }
@@ -35,6 +41,8 @@ public struct EzsignbulksendsignermappingResponseV3: Sendable, Codable, Hashable
         case pkiEzsignbulksendsignermappingID
         case fkiEzsignbulksendID
         case fkiUserID
+        case sUserLastname
+        case sUserFirstname
         case eEzsignbulksendsignermappingRole
         case sEzsignbulksendsignermappingDescription
     }
@@ -46,6 +54,8 @@ public struct EzsignbulksendsignermappingResponseV3: Sendable, Codable, Hashable
         try container.encode(pkiEzsignbulksendsignermappingID, forKey: .pkiEzsignbulksendsignermappingID)
         try container.encode(fkiEzsignbulksendID, forKey: .fkiEzsignbulksendID)
         try container.encodeIfPresent(fkiUserID, forKey: .fkiUserID)
+        try container.encodeIfPresent(sUserLastname, forKey: .sUserLastname)
+        try container.encodeIfPresent(sUserFirstname, forKey: .sUserFirstname)
         try container.encodeIfPresent(eEzsignbulksendsignermappingRole, forKey: .eEzsignbulksendsignermappingRole)
         try container.encode(sEzsignbulksendsignermappingDescription, forKey: .sEzsignbulksendsignermappingDescription)
     }

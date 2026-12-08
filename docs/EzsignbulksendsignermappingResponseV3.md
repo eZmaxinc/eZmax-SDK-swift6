@@ -6,6 +6,8 @@ Name | Type | Description | Notes
 **pkiEzsignbulksendsignermappingID** | **Int** | The unique ID of the Ezsignbulksendsignermapping | 
 **fkiEzsignbulksendID** | **Int** | The unique ID of the Ezsignbulksend | 
 **fkiUserID** | **Int** | The unique ID of the User | [optional] 
+**sUserLastname** | **String** | The last name of the user | [optional] 
+**sUserFirstname** | **String** | The first name of the user | [optional] 
 **eEzsignbulksendsignermappingRole** | [**FieldEEzsignbulksendsignermappingRole**](FieldEEzsignbulksendsignermappingRole.md) |  | [optional] 
 **sEzsignbulksendsignermappingDescription** | **String** | The description of the Ezsignbulksendsignermapping | 
 

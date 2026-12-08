@@ -13,6 +13,8 @@ public struct EzsigndocumentResponseCompound: Sendable, Codable, Hashable {
     public static let pkiEzsigndocumentIDRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let fkiEzsignfolderIDRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let fkiEzsignfoldersignerassociationIDDeclinedtosignRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    public static let fkiEzsigntemplateIDRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    public static let sEzsigntemplateDescriptionRule = StringRule(minLength: nil, maxLength: nil, pattern: "^.{0,80}$")
     public static let fkiLanguageIDRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 2, exclusiveMaximum: false, multipleOf: nil)
     public static let iEzsigndocumentOrderRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let iEzsigndocumentPagetotalRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
@@ -29,6 +31,10 @@ public struct EzsigndocumentResponseCompound: Sendable, Codable, Hashable {
     public var fkiEzsignfolderID: Int
     /** The unique ID of the Ezsignfoldersignerassociation */
     public var fkiEzsignfoldersignerassociationIDDeclinedtosign: Int?
+    /** The unique ID of the Ezsigntemplate */
+    public var fkiEzsigntemplateID: Int?
+    /** The description of the Ezsigntemplate */
+    public var sEzsigntemplateDescription: String?
     /** The maximum date and time at which the Ezsigndocument can be signed. */
     public var dtEzsigndocumentDuedate: String
     /** The date and time at which the Ezsignform has been completed. */
@@ -83,10 +89,12 @@ public struct EzsigndocumentResponseCompound: Sendable, Codable, Hashable {
     public var aObjEzsignfoldersignerassociationstatus: [CustomEzsignfoldersignerassociationstatusResponse]
     public var aObjEzsigndocumentdependency: [EzsigndocumentdependencyResponse]?
 
-    public init(pkiEzsigndocumentID: Int, fkiEzsignfolderID: Int, fkiEzsignfoldersignerassociationIDDeclinedtosign: Int? = nil, dtEzsigndocumentDuedate: String, dtEzsignformCompleted: String? = nil, fkiLanguageID: Int? = nil, sEzsigndocumentName: String, eEzsigndocumentStep: FieldEEzsigndocumentStep, dtEzsigndocumentFirstsend: String? = nil, dtEzsigndocumentLastsend: String? = nil, iEzsigndocumentOrder: Int, iEzsigndocumentPagetotal: Int, iEzsigndocumentSignaturesigned: Int, iEzsigndocumentSignaturetotal: Int, iEzsigndocumentFormfieldtotal: Int, sEzsigndocumentMD5initial: String? = nil, tEzsigndocumentDeclinedtosignreason: String? = nil, sEzsigndocumentMD5signed: String? = nil, bEzsigndocumentEzsignform: Bool? = nil, bEzsigndocumentHassignedsignatures: Bool? = nil, bEzsigndocumentSendtoged: Bool? = nil, objAudit: CommonAudit? = nil, sEzsigndocumentExternalid: String? = nil, iEzsigndocumentEzsignsignatureattachmenttotal: Int, iEzsigndocumentEzsigndiscussiontotal: Int, eEzsigndocumentSteptype: ComputedEEzsigndocumentSteptype, iEzsigndocumentStepformtotal: Int, iEzsigndocumentStepformcurrent: Int, iEzsigndocumentStepsignaturetotal: Int, iEzsigndocumentStepsignatureCurrent: Int, aObjEzsignfoldersignerassociationstatus: [CustomEzsignfoldersignerassociationstatusResponse], aObjEzsigndocumentdependency: [EzsigndocumentdependencyResponse]? = nil) {
+    public init(pkiEzsigndocumentID: Int, fkiEzsignfolderID: Int, fkiEzsignfoldersignerassociationIDDeclinedtosign: Int? = nil, fkiEzsigntemplateID: Int? = nil, sEzsigntemplateDescription: String? = nil, dtEzsigndocumentDuedate: String, dtEzsignformCompleted: String? = nil, fkiLanguageID: Int? = nil, sEzsigndocumentName: String, eEzsigndocumentStep: FieldEEzsigndocumentStep, dtEzsigndocumentFirstsend: String? = nil, dtEzsigndocumentLastsend: String? = nil, iEzsigndocumentOrder: Int, iEzsigndocumentPagetotal: Int, iEzsigndocumentSignaturesigned: Int, iEzsigndocumentSignaturetotal: Int, iEzsigndocumentFormfieldtotal: Int, sEzsigndocumentMD5initial: String? = nil, tEzsigndocumentDeclinedtosignreason: String? = nil, sEzsigndocumentMD5signed: String? = nil, bEzsigndocumentEzsignform: Bool? = nil, bEzsigndocumentHassignedsignatures: Bool? = nil, bEzsigndocumentSendtoged: Bool? = nil, objAudit: CommonAudit? = nil, sEzsigndocumentExternalid: String? = nil, iEzsigndocumentEzsignsignatureattachmenttotal: Int, iEzsigndocumentEzsigndiscussiontotal: Int, eEzsigndocumentSteptype: ComputedEEzsigndocumentSteptype, iEzsigndocumentStepformtotal: Int, iEzsigndocumentStepformcurrent: Int, iEzsigndocumentStepsignaturetotal: Int, iEzsigndocumentStepsignatureCurrent: Int, aObjEzsignfoldersignerassociationstatus: [CustomEzsignfoldersignerassociationstatusResponse], aObjEzsigndocumentdependency: [EzsigndocumentdependencyResponse]? = nil) {
         self.pkiEzsigndocumentID = pkiEzsigndocumentID
         self.fkiEzsignfolderID = fkiEzsignfolderID
         self.fkiEzsignfoldersignerassociationIDDeclinedtosign = fkiEzsignfoldersignerassociationIDDeclinedtosign
+        self.fkiEzsigntemplateID = fkiEzsigntemplateID
+        self.sEzsigntemplateDescription = sEzsigntemplateDescription
         self.dtEzsigndocumentDuedate = dtEzsigndocumentDuedate
         self.dtEzsignformCompleted = dtEzsignformCompleted
         self.fkiLanguageID = fkiLanguageID
@@ -122,6 +130,8 @@ public struct EzsigndocumentResponseCompound: Sendable, Codable, Hashable {
         case pkiEzsigndocumentID
         case fkiEzsignfolderID
         case fkiEzsignfoldersignerassociationIDDeclinedtosign
+        case fkiEzsigntemplateID
+        case sEzsigntemplateDescription
         case dtEzsigndocumentDuedate
         case dtEzsignformCompleted
         case fkiLanguageID
@@ -160,6 +170,8 @@ public struct EzsigndocumentResponseCompound: Sendable, Codable, Hashable {
         try container.encode(pkiEzsigndocumentID, forKey: .pkiEzsigndocumentID)
         try container.encode(fkiEzsignfolderID, forKey: .fkiEzsignfolderID)
         try container.encodeIfPresent(fkiEzsignfoldersignerassociationIDDeclinedtosign, forKey: .fkiEzsignfoldersignerassociationIDDeclinedtosign)
+        try container.encodeIfPresent(fkiEzsigntemplateID, forKey: .fkiEzsigntemplateID)
+        try container.encodeIfPresent(sEzsigntemplateDescription, forKey: .sEzsigntemplateDescription)
         try container.encode(dtEzsigndocumentDuedate, forKey: .dtEzsigndocumentDuedate)
         try container.encodeIfPresent(dtEzsignformCompleted, forKey: .dtEzsignformCompleted)
         try container.encodeIfPresent(fkiLanguageID, forKey: .fkiLanguageID)

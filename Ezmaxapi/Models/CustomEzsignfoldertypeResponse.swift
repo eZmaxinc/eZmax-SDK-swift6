@@ -52,8 +52,9 @@ public struct CustomEzsignfoldertypeResponse: Sendable, Codable, Hashable {
     /** Font size for form fields */
     public var iEzsignfoldertypeFontsizeformfield: Int?
     public var eEzsignfoldertypeDocumentmerge: FieldEEzsignfoldertypeDocumentmerge?
+    public var eEzsignfoldertypeDisposal: FieldEEzsignfoldertypeDisposal?
 
-    public init(pkiEzsignfoldertypeID: Int, fkiFontIDAnnotation: Int? = nil, fkiFontIDFormfield: Int? = nil, fkiFontIDSignature: Int? = nil, sEzsignfoldertypeNameX: String? = nil, bEzsignfoldertypeSendproofezsignsigner: Bool? = nil, bEzsignfoldertypeAllowdownloadattachmentezsignsigner: Bool? = nil, bEzsignfoldertypeAllowdownloadproofezsignsigner: Bool? = nil, bEzsignfoldertypeAutomaticsignature: Bool? = nil, bEzsignfoldertypeDelegate: Bool? = nil, bEzsignfoldertypeDiscussion: Bool? = nil, bEzsignfoldertypeReassignezsignsigner: Bool? = nil, bEzsignfoldertypeReassignuser: Bool? = nil, bEzsignfoldertypeReassigngroup: Bool? = nil, iEzsignfoldertypeDeadlinedays: Int? = nil, iEzsignfoldertypeFontsizeannotation: Int? = nil, iEzsignfoldertypeFontsizeformfield: Int? = nil, eEzsignfoldertypeDocumentmerge: FieldEEzsignfoldertypeDocumentmerge? = nil) {
+    public init(pkiEzsignfoldertypeID: Int, fkiFontIDAnnotation: Int? = nil, fkiFontIDFormfield: Int? = nil, fkiFontIDSignature: Int? = nil, sEzsignfoldertypeNameX: String? = nil, bEzsignfoldertypeSendproofezsignsigner: Bool? = nil, bEzsignfoldertypeAllowdownloadattachmentezsignsigner: Bool? = nil, bEzsignfoldertypeAllowdownloadproofezsignsigner: Bool? = nil, bEzsignfoldertypeAutomaticsignature: Bool? = nil, bEzsignfoldertypeDelegate: Bool? = nil, bEzsignfoldertypeDiscussion: Bool? = nil, bEzsignfoldertypeReassignezsignsigner: Bool? = nil, bEzsignfoldertypeReassignuser: Bool? = nil, bEzsignfoldertypeReassigngroup: Bool? = nil, iEzsignfoldertypeDeadlinedays: Int? = nil, iEzsignfoldertypeFontsizeannotation: Int? = nil, iEzsignfoldertypeFontsizeformfield: Int? = nil, eEzsignfoldertypeDocumentmerge: FieldEEzsignfoldertypeDocumentmerge? = nil, eEzsignfoldertypeDisposal: FieldEEzsignfoldertypeDisposal? = nil) {
         self.pkiEzsignfoldertypeID = pkiEzsignfoldertypeID
         self.fkiFontIDAnnotation = fkiFontIDAnnotation
         self.fkiFontIDFormfield = fkiFontIDFormfield
@@ -72,6 +73,7 @@ public struct CustomEzsignfoldertypeResponse: Sendable, Codable, Hashable {
         self.iEzsignfoldertypeFontsizeannotation = iEzsignfoldertypeFontsizeannotation
         self.iEzsignfoldertypeFontsizeformfield = iEzsignfoldertypeFontsizeformfield
         self.eEzsignfoldertypeDocumentmerge = eEzsignfoldertypeDocumentmerge
+        self.eEzsignfoldertypeDisposal = eEzsignfoldertypeDisposal
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -93,6 +95,7 @@ public struct CustomEzsignfoldertypeResponse: Sendable, Codable, Hashable {
         case iEzsignfoldertypeFontsizeannotation
         case iEzsignfoldertypeFontsizeformfield
         case eEzsignfoldertypeDocumentmerge
+        case eEzsignfoldertypeDisposal
     }
 
     // Encodable protocol methods
@@ -117,6 +120,7 @@ public struct CustomEzsignfoldertypeResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(iEzsignfoldertypeFontsizeannotation, forKey: .iEzsignfoldertypeFontsizeannotation)
         try container.encodeIfPresent(iEzsignfoldertypeFontsizeformfield, forKey: .iEzsignfoldertypeFontsizeformfield)
         try container.encodeIfPresent(eEzsignfoldertypeDocumentmerge, forKey: .eEzsignfoldertypeDocumentmerge)
+        try container.encodeIfPresent(eEzsignfoldertypeDisposal, forKey: .eEzsignfoldertypeDisposal)
     }
 }
 
